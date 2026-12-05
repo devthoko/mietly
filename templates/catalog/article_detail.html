@@ -13,16 +13,16 @@
 <div class="split">
   <div class="stack">
     <div class="card">
-      <div class="card-body" style="display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:20px">
+      <div class="card-body media-split">
         {% if article.image %}<img class="thumb-lg" src="{{ article.image.url }}" alt="{{ article.name }}">{% else %}<div class="thumb-lg">{% icon 'image' 28 %}</div>{% endif %}
         <div class="stack-sm">
           {% if article.description %}<p class="muted">{{ article.description|nl2br_safe }}</p>{% endif %}
           <dl class="dl">
             <dt>Kategorie</dt><dd>{{ article.category|default:"—" }}</dd>
             <dt>Lagerort</dt><dd>{{ article.storage_location|default:"—" }}</dd>
-            <dt>Mietpreis</dt><dd class="num">{{ article.price|euro }} <span class="subtle">pro Mietzeitraum</span></dd>
+            <dt>Mietpreis</dt><dd><span class="num">{{ article.price|euro }}</span> <span class="subtle">pro Mietzeitraum</span></dd>
             <dt>Zusatztag</dt><dd class="num">{{ article.extra_day_price|euro }}</dd>
-            <dt>Kaution</dt><dd class="num">{{ article.deposit_per_unit|euro }} <span class="subtle">pro Stück</span></dd>
+            <dt>Kaution</dt><dd><span class="num">{{ article.deposit_per_unit|euro }}</span> <span class="subtle">pro Stück</span></dd>
             <dt>Wiederbeschaffung</dt><dd class="num">{{ article.replacement_value|euro }}</dd>
             <dt>Steuersatz</dt><dd>{% if article.vat_rate is not None %}{{ article.vat_rate|percent }}{% else %}Standard{% endif %}</dd>
           </dl>
@@ -32,11 +32,11 @@
     <div class="card">
       <div class="card-head"><h2>{% icon 'calendar-range' 18 %} Anstehende Belegungen</h2></div>
       {% if upcoming %}
-      <div class="table-wrap"><table class="table compact">
+      <div class="table-wrap"><table class="table compact responsive">
         <thead><tr><th>Auftrag</th><th>Zeitraum</th><th class="right">Menge</th></tr></thead>
         <tbody>{% for o, qty in upcoming %}
           <tr class="link" data-href="{{ o.get_absolute_url }}"><td><div class="cell-title">{{ o.title }}</div><div class="cell-sub">{{ o.number }} · {{ o.customer }}</div></td>
-          <td class="nowrap">{{ o.handover_at|d }} – {{ o.return_at|d }}</td><td class="right num">{{ qty }}</td></tr>
+          <td class="nowrap">{{ o.handover_at|d }} – {{ o.return_at|d }}</td><td class="right num" data-label="Menge">{{ qty }}</td></tr>
         {% endfor %}</tbody>
       </table></div>
       {% else %}<div class="empty"><p>Keine anstehenden Vermietungen.</p></div>{% endif %}

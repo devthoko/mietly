@@ -46,8 +46,8 @@
     {% for dm in open_damages %}
     <div class="doc-item">
       <div style="flex:1;min-width:0"><div class="strong small">{{ dm.description }}</div><div class="doc-meta">{{ dm.get_kind_display }}</div></div>
-      <span class="num strong" style="width:100px;text-align:right">{{ dm.amount|euro }}</span>
-      <select class="input input-sm" name="damage-{{ dm.pk }}" style="width:230px">
+      <span class="num strong dmg-amount">{{ dm.amount|euro }}</span>
+      <select class="input input-sm dmg-choice" name="damage-{{ dm.pk }}">
         {% if deposit.held > 0 %}<option value="deposit" selected>Mit Kaution verrechnen</option>{% endif %}
         <option value="invoice" {% if deposit.held <= 0 %}selected{% endif %}>Nachberechnen (Rechnung)</option>
         <option value="waived">Erlassen (Kulanz)</option>
@@ -60,8 +60,8 @@
   {% endif %}
   <div class="card-foot" style="justify-content:space-between;align-items:center">
     {% if deposit.held > 0 %}
-    <div class="row"><label class="label" for="refund-method">Rückzahlung der Kaution per</label>
-      <select class="input input-sm" id="refund-method" name="refund_method" style="width:auto">{% for v, l in refund_methods %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+    <div class="row wrap" style="gap:6px 10px"><label class="label" for="refund-method">Rückzahlung der Kaution per</label>
+      <select class="input input-sm" id="refund-method" name="refund_method" style="width:auto;flex:1 1 140px">{% for v, l in refund_methods %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
     {% else %}<span></span>{% endif %}
     <button class="btn btn-primary" type="submit" data-confirm="Abrechnung jetzt durchführen? Einbehalte, Nachberechnung und Rückzahlung werden verbindlich gebucht.">{% icon 'scale' 16 %} Abrechnen</button>
   </div>

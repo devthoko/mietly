@@ -173,8 +173,8 @@ img { max-width: 100%; }
 .search-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .search-trigger kbd { margin-left: auto; }
 kbd { font-family: var(--font); font-size: 11px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; color: var(--text-3); background: var(--surface-2); }
-.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-.menu-toggle { display: none; }
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+.search-trigger { min-width: 0; }
 
 .content { padding: 8px 28px 48px; max-width: 1360px; width: 100%; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 12px 0 22px; flex-wrap: wrap; }
@@ -701,7 +701,6 @@ h3 { font-size: 14.5px; font-weight: 600; }
   body.nav-open::after { content: ""; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 65; }
   body.nav-open { overflow: hidden; }
   .sidebar-actions { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
-  .menu-toggle { display: none; }
 
   .topbar { padding: 0 12px; padding-top: env(safe-area-inset-top); height: calc(56px + env(safe-area-inset-top)); gap: 8px; }
   .topbar-brand { display: flex; align-items: center; gap: 8px; color: var(--text); }
@@ -944,3 +943,68 @@ main:focus { outline: none; }
 body.focus-mode .app { grid-template-columns: minmax(0, 1fr); }
 body.focus-mode .sidebar, body.focus-mode .topbar, body.focus-mode .bottom-nav { display: none; }
 body.focus-mode .content { margin: 0 auto; padding-top: 24px; }
+
+/* ==========================================================================
+   Kleine Bildschirme und schmale Spalten: nichts ragt über den Rand
+   ========================================================================== */
+/* Lange Adressen (URLs, E-Mail) und Wörter brechen um, statt die Karte zu sprengen */
+.field .hint, .alert, .cell-sub, .doc-meta { overflow-wrap: anywhere; }
+.page-head .eyebrow { flex-wrap: wrap; }
+.btn { max-width: 100%; }
+.sign-layout > * { min-width: 0; }
+
+/* Artikel: Bild neben den Angaben, auf dem Smartphone darüber */
+.media-split { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; }
+
+/* Abrechnung: Entscheidung je Schadensposten */
+.dmg-amount { width: 100px; text-align: right; }
+.dmg-choice { width: 230px; }
+
+/* Formulare richten sich nach der Breite ihres Bereichs, nicht nur nach dem
+   Bildschirm – z. B. das Kundenformular in der schmalen Spalte bei „Neuer Auftrag“ */
+.form-section:has(> .form-grid), .card-body:has(> .form-grid), .modal-body:has(> .form-grid) { container-type: inline-size; }
+@container (max-width: 560px) {
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .form-grid > [class*="col-"] { grid-column: span 2; }
+  .form-grid > .col-1 { grid-column: span 1; }
+}
+@container (max-width: 360px) {
+  .form-grid > .col-1 { grid-column: span 2; }
+}
+
+/* Spalten richten sich nach dem Platz neben der Seitenleiste: bei kleinen
+   Laptops und Tablets quer bleiben zweispaltige Seiten sonst zu eng */
+.content { container: page / inline-size; }
+@container page (max-width: 860px) {
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container page (max-width: 700px) {
+  .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+}
+/* Schrittleiste: wird der Platz für alle neun Schritte zu knapp, lässt sie sich
+   seitlich wischen, statt Wörter mitten im Wort zu trennen */
+@container page (max-width: 720px) {
+  .stepper ol { display: flex; flex-direction: row; overflow-x: auto; gap: 4px; scrollbar-width: thin; }
+  .stepper li { flex: none; }
+  .stepper li a, .stepper li > span { min-width: 80px; padding: 8px 6px; }
+  .stepper .step-title { white-space: nowrap; overflow-wrap: normal; }
+}
+
+@media (max-width: 640px) {
+  /* Lange Knopftexte umbrechen statt aus der Karte zu ragen */
+  .btn { white-space: normal; text-align: center; line-height: 1.2; }
+  .media-split { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .media-split > div.thumb-lg { aspect-ratio: auto; height: 88px; }
+  .media-split > img.thumb-lg { max-height: 260px; }
+  .export-actions { flex: 1 1 100%; flex-wrap: wrap; }
+  .export-actions select.input { flex: 1 1 150px; }
+  .export-actions .btn { flex: 1 1 auto; }
+  /* Rechte Spalte der Kartenliste höchstens halb so breit, damit links Platz für Nummern bleibt */
+  .table.responsive tr { grid-template-columns: minmax(0, 1fr) fit-content(50%); }
+  .table.responsive td.row-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 6px; }
+  .dmg-amount { width: auto; margin-left: auto; }
+  .dmg-choice { width: 100%; flex: 1 1 100%; }
+}
+@media (max-width: 360px) {
+  .kpi { padding: 12px 11px; }
+}
