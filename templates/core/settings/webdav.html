@@ -1,7 +1,7 @@
 {% extends "core/settings/_layout.html" %}
 {% block settings_title %}Cloud-Ablage{% endblock %}
 {% block settings_content %}
-<div class="alert alert-info">{% icon 'info' %}<div>Auf Wunsch legt mietly jede Nacht eine Kopie Ihrer Dokumente und eine verschlüsselte Datensicherung in Ihrer eigenen Cloud ab – zum Beispiel in einer Nextcloud. Ihre Daten bleiben dabei maßgeblich auf diesem Server.</div></div>
+<div class="alert alert-info">{% icon 'info' %}<div>mietly legt jede Nacht eine Kopie der Dokumente und eine verschlüsselte Datensicherung in Ihrer eigenen Cloud ab, zum Beispiel in einer Nextcloud. Die Cloud enthält nur Kopien; maßgeblich bleiben die Daten auf diesem Server.</div></div>
 <form method="post" class="card" novalidate>
   {% csrf_token %}
   <div class="form-section">

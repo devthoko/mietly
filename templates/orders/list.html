@@ -37,9 +37,7 @@
   {% include "components/pagination.html" %}
   {% else %}
   <div class="empty"><div class="empty-icon">{% icon 'clipboard-list' 22 %}</div>
-    <h3>{% if q %}Keine passenden Aufträge{% else %}Keine Aufträge in dieser Ansicht{% endif %}</h3>
-    <p>Ein Auftrag führt Sie Schritt für Schritt vom Angebot bis zur Rückgabe der Kaution.</p>
-    <a class="btn btn-primary" href="{% url 'orders:create' %}">Neuen Auftrag anlegen</a></div>
+    <h3>{% if q %}Keine passenden Aufträge{% else %}Keine Aufträge in dieser Ansicht{% endif %}</h3>    <a class="btn btn-primary" href="{% url 'orders:create' %}">Neuen Auftrag anlegen</a></div>
   {% endif %}
 </div>
 {% endblock %}

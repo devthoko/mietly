@@ -4,7 +4,7 @@
 <div class="page-head">
   <div>
     <div class="eyebrow">{{ today|dlong }}</div>
-    <h1>Guten {% now "H" as hour %}{% if hour < "11" %}Morgen{% elif hour < "18" %}Tag{% else %}Abend{% endif %}, {{ request.user.first_name|default:request.user.username }}</h1>
+    <h1>Übersicht</h1>
   </div>
   <div class="page-actions desktop-only">
     <a class="btn" href="{% url 'core:calendar' %}">{% icon 'calendar-days' 16 %} Kalender</a>
@@ -25,10 +25,10 @@
 <div class="grid grid-4 mb">
   <a class="card kpi" href="{% url 'orders:list' %}" style="color:inherit;text-decoration:none">
     <div class="kpi-label">{% icon 'clipboard-list' 15 %} Laufende Aufträge</div>
-    <div class="kpi-value">{{ kpi_active }}</div><div class="kpi-sub">{% if attention_count %}{{ attention_count }} warten auf Sie{% else %}alles im Plan{% endif %}</div>
+    <div class="kpi-value">{{ kpi_active }}</div><div class="kpi-sub">{% if attention_count %}{{ attention_count }} mit offener Aufgabe{% else %}keine offenen Aufgaben{% endif %}</div>
   </a>
   <a class="card kpi" href="{% url 'core:calendar' %}" style="color:inherit;text-decoration:none">
-    <div class="kpi-label">{% icon 'party-popper' 15 %} Feiern in den nächsten 30 Tagen</div>
+    <div class="kpi-label">{% icon 'party-popper' 15 %} Veranstaltungen in den nächsten 30 Tagen</div>
     <div class="kpi-value">{{ kpi_upcoming }}</div><div class="kpi-sub">bestätigt und angefragt</div>
   </a>
   <a class="card kpi" href="{% url 'billing:list' %}?status=offen" style="color:inherit;text-decoration:none">
@@ -44,7 +44,7 @@
 <div class="split">
   <div class="stack">
     <div class="card">
-      <div class="card-head"><h2>{% icon 'list-checks' 18 %} Was als Nächstes ansteht</h2><span class="sub">{% if attention_count == 1 %}1 Aufgabe{% else %}{{ attention_count }} Aufgaben{% endif %}</span></div>
+      <div class="card-head"><h2>{% icon 'list-checks' 18 %} Offene Aufgaben</h2><span class="sub">{% if attention_count == 1 %}1 Aufgabe{% else %}{{ attention_count }} Aufgaben{% endif %}</span></div>
       {% if attention_count %}
       <div class="doc-list">
         {% for o in attention.overdue %}
@@ -86,7 +86,7 @@
       </div>
       {% if attention_hidden %}<div class="card-foot" style="justify-content:flex-start"><a class="small" href="{% url 'orders:list' %}">… und {{ attention_hidden }} weitere – alle Aufträge ansehen</a></div>{% endif %}
       {% else %}
-      <div class="empty"><div class="empty-icon">{% icon 'coffee' 22 %}</div><h3>Alles erledigt</h3><p>Aktuell wartet nichts auf Sie.</p></div>
+      <div class="empty"><p>Keine offenen Aufgaben.</p></div>
       {% endif %}
     </div>
 
@@ -110,7 +110,7 @@
 
   <div class="stack">
     <div class="card">
-      <div class="card-head"><h2>{% icon 'party-popper' 18 %} Die nächsten Feiern</h2></div>
+      <div class="card-head"><h2>{% icon 'party-popper' 18 %} Nächste Veranstaltungen</h2></div>
       {% if upcoming %}
       <div class="doc-list">{% for o in upcoming %}
         <a class="doc-item" href="{{ o.get_absolute_url }}" style="color:inherit;text-decoration:none">
@@ -118,10 +118,10 @@
           <span style="flex:1;min-width:0"><span class="strong">{{ o.title }}</span><span class="doc-meta" style="display:block">{{ o.customer }}</span>
           <span class="mini-steps" style="margin-top:6px">{% for i in "123456789" %}<span class="{% if forloop.counter < o.stage %}done{% elif forloop.counter == o.stage %}current{% endif %}"></span>{% endfor %}</span></span>
         </a>{% endfor %}</div>
-      {% else %}<div class="empty"><p>Keine Events in den nächsten 30 Tagen.</p></div>{% endif %}
+      {% else %}<div class="empty"><p>Keine Veranstaltungen in den nächsten 30 Tagen.</p></div>{% endif %}
     </div>
     <div class="card">
-      <div class="card-head"><h2>{% icon 'history' 18 %} Zuletzt passiert</h2></div>
+      <div class="card-head"><h2>{% icon 'history' 18 %} Letzte Aktivitäten</h2></div>
       <div class="card-body">
         <ul class="timeline">{% for a in activity %}
           <li><span class="dot"></span><div><div>{{ a.message }}{% if a.order %} · <a href="{{ a.order.get_absolute_url }}">{{ a.order.number }}</a>{% endif %}</div><div class="when">{{ a.created_at|dt }} · {{ a.user.display_name|default:"System" }}</div></div></li>

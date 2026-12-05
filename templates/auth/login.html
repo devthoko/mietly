@@ -17,14 +17,12 @@
     </div>
     <div>
       <h2>Vom ersten Angebot bis zur zurückgezahlten Kaution.</h2>
-      <p class="mt">Kunden, Mietartikel, Verträge, Rechnungen, Übergaben und Rücknahmen – an einem Ort, übersichtlich und zuverlässig.</p>
     </div>
     <div></div>
   </div>
   <div class="auth-main">
     <div class="auth-card">
-      <h1>Willkommen zurück</h1>
-      <p class="muted mb">Bitte melden Sie sich mit Ihrem Benutzerkonto an.</p>
+      <h1 class="mb">Anmelden</h1>
       {% for message in messages %}<div class="alert alert-info mb">{% icon 'info' %}<div>{{ message }}</div></div>{% endfor %}
       {% if error %}<div class="alert alert-danger mb">{% icon 'circle-alert' %}<div>{{ error }}</div></div>{% endif %}
       <form method="post" class="stack" novalidate>

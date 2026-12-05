@@ -598,7 +598,7 @@ def save_handover(request, order):
 @action("handover")
 def complete_handover(request, order):
     services.complete_handover(order, request.user)
-    messages.success(request, "Übergabe abgeschlossen. Viel Erfolg bei der Veranstaltung!")
+    messages.success(request, "Übergabe abgeschlossen.")
     return redirect(step_url(order, "return"))
 
 
@@ -706,7 +706,7 @@ def settle(request, order):
 @action("close")
 def close_order(request, order):
     services.close_order(order, request.user)
-    messages.success(request, f"Auftrag {order.number} ist abgeschlossen. 🎉")
+    messages.success(request, f"Auftrag {order.number} ist abgeschlossen.")
 
 
 @action("close")
