@@ -37,7 +37,10 @@ main() {
 
     local tmp
     tmp=$(mktemp -d /var/tmp/mietly-download.XXXXXX)
-    trap 'rm -rf "$tmp"' EXIT
+    # Pfad sofort einsetzen: Der EXIT-Trap läuft erst nach dem Ende von main(),
+    # dann gibt es die lokale Variable nicht mehr (set -u → "unbound variable").
+    # shellcheck disable=SC2064
+    trap "rm -rf -- '$tmp'" EXIT
 
     echo "Lade $name …"
     curl -fL --retry 3 --progress-bar -o "$tmp/$name" "$base/$name" || die "Download fehlgeschlagen: $base/$name"

@@ -55,8 +55,15 @@ OS_VERSION=$(. /etc/os-release; echo "${VERSION_ID:-0}")
 [ "$OS_ID" = "ubuntu" ] || die "mietly unterstützt Ubuntu (gefunden: $OS_ID)."
 dpkg --compare-versions "$OS_VERSION" ge "26.04" || die "Ubuntu 26.04 LTS oder neuer erforderlich (gefunden: $OS_VERSION) – die mitgelieferten Python-Pakete sind für Python 3.14 gebaut."
 [ "$(uname -m)" = "x86_64" ] || die "Nur x86_64 wird unterstützt."
-avail_mb=$(df -Pm /opt | awk 'NR==2 {print $4}')
-[ "$avail_mb" -gt 1500 ] || die "Zu wenig freier Speicher unter /opt (${avail_mb} MB, benötigt mindestens 1,5 GB)."
+# Nur POSIX-Optionen (-P -k): Ubuntu 26.04 nutzt die Rust-Coreutils (uutils),
+# deren df kein -m kennt.
+avail_kb=$(df -Pk /opt 2>/dev/null | awk 'NR==2 {print $4}' || true)
+if [[ "$avail_kb" =~ ^[0-9]+$ ]]; then
+    avail_mb=$((avail_kb / 1024))
+    [ "$avail_mb" -gt 1500 ] || die "Zu wenig freier Speicher unter /opt (${avail_mb} MB, benötigt mindestens 1,5 GB)."
+else
+    echo "Hinweis: Freier Speicher unter /opt konnte nicht ermittelt werden – Prüfung übersprungen."
+fi
 
 MODE=install
 OLD_TARGET=""
