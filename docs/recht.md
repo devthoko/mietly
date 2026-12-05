@@ -22,6 +22,6 @@ Digitale Unterschriften in mietly sind **einfache elektronische Signaturen**. Ge
 
 Für Miet- und Angebotsverträge ohne gesetzliches Schriftformerfordernis ist das üblich und ausreichend.
 
-*Verwendete freie Software: Django, PostgreSQL, nginx, gunicorn, htmx (BSD), WeasyPrint (BSD), Lucide Icons (ISC), Schriften EB Garamond und Source Sans 3 (SIL OFL).*
+*Verwendete freie Software: Django, PostgreSQL, nginx, gunicorn, htmx (BSD), WeasyPrint (BSD), Lucide Icons (ISC), Schriften Inter (Oberfläche), EB Garamond und Source Sans 3 (PDFs), alle SIL OFL.*
 
 Lizenzen der mitgelieferten Fremdbestandteile: [licenses/](../licenses/README.md)

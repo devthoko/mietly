@@ -9,9 +9,8 @@
   <meta name="csrf-token" content="{{ csrf_token }}">
   <title>{% block title %}mietly{% endblock %} · mietly</title>
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
-  <link rel="preload" href="{% static 'fonts/SourceSans3-Regular.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'fonts/SourceSans3-Semibold.woff2' %}" as="font" type="font/woff2" crossorigin>
-  {% if request.user.is_authenticated and request.user.ui_theme == "klar" %}<link rel="preload" href="{% static 'fonts/SourceSans3-Bold.woff2' %}" as="font" type="font/woff2" crossorigin>{% else %}<link rel="preload" href="{% static 'fonts/EBGaramond-Regular.woff2' %}" as="font" type="font/woff2" crossorigin>{% endif %}
+  <link rel="preload" href="{% static 'fonts/Inter-Regular.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/Inter-SemiBold.woff2' %}" as="font" type="font/woff2" crossorigin>
   <script src="{% static 'js/theme.js' %}"></script>
   <link rel="stylesheet" href="{% static 'css/app.css' %}?v={{ ASSET_VERSION }}">
   {% if request.user.is_authenticated and request.user.ui_theme == "klar" %}<link rel="stylesheet" href="{% static 'css/klar.css' %}?v={{ ASSET_VERSION }}">{% endif %}

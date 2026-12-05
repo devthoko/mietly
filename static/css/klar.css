@@ -83,8 +83,8 @@
 .ui-klar .page-head { margin: 14px 0 20px; }
 
 /* ---------- Marke ---------- */
-.ui-klar .brand-mark { border-radius: 8px; background: var(--accent); color: var(--accent-fg); font-family: var(--font); font-style: normal; font-weight: 800; font-size: 16px; }
-.ui-klar .brand-name { font-family: var(--font); font-weight: 800; font-size: 18px; letter-spacing: -.03em; }
+.ui-klar .brand-mark { border-radius: 8px; background: var(--accent); color: var(--accent-fg); font-family: var(--font); font-style: normal; font-weight: 700; font-size: 16px; }
+.ui-klar .brand-name { font-family: var(--font); font-weight: 700; font-size: 18px; letter-spacing: -.03em; }
 .ui-klar .topbar-brand .brand-name { font-size: 18px; }
 
 /* ---------- Navigation & Kopfzeile ---------- */
@@ -107,7 +107,7 @@
 .ui-klar .card.warn { border-left: 4px solid var(--warning); }
 .ui-klar .kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); }
 .ui-klar .kpi-label .icon { color: var(--accent); }
-.ui-klar .kpi-value { font-family: var(--font); font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ui-klar .kpi-value { font-family: var(--font); font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .ui-klar .doc-icon, .ui-klar .avatar { border-radius: 8px; }
 .ui-klar .avatar { background: var(--surface-3); color: var(--text-2); font-family: var(--font); font-size: 12px; font-weight: 700; }
 .ui-klar .avatar.accent { background: var(--accent-soft); color: var(--accent-text); }
@@ -133,23 +133,23 @@
 .ui-klar .table tbody tr.link:hover td { background: var(--surface-2); }
 .ui-klar .table .cell-title { font-weight: 700; }
 .ui-klar .pos-head { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; background: var(--surface-2); }
-.ui-klar .pos-foot > span:first-child, .ui-klar .table tfoot td:first-child { font-family: var(--font); font-size: 15px; font-weight: 800; }
-.ui-klar .summary-total { font-family: var(--font); font-size: 22px; font-weight: 800; }
+.ui-klar .pos-foot > span:first-child, .ui-klar .table tfoot td:first-child { font-family: var(--font); font-size: 15px; font-weight: 700; }
+.ui-klar .summary-total { font-family: var(--font); font-size: 22px; font-weight: 700; }
 
 /* ---------- Auftragsakte ---------- */
-.ui-klar .step-dot { font-family: var(--font); font-size: 12px; font-weight: 800; width: 26px; height: 26px; border-radius: 7px; }
+.ui-klar .step-dot { font-family: var(--font); font-size: 12px; font-weight: 700; width: 26px; height: 26px; border-radius: 7px; }
 .ui-klar .stepper li.done .step-dot { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 .ui-klar .stepper li.current .step-dot { background: var(--surface); border: 2px solid var(--accent); color: var(--accent-text); box-shadow: var(--ring); }
 .ui-klar .stepper li.selected a { background: var(--accent-soft); }
 .ui-klar .stepper li.current .step-title { color: var(--accent-text); }
 .ui-klar .next-card .next-icon { border-radius: 8px; background: var(--accent); }
 .ui-klar .next-card .next-label { font-family: var(--font); font-style: normal; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-text); }
-.ui-klar .next-card .next-title { font-family: var(--font); font-size: 18px; font-weight: 800; }
+.ui-klar .next-card .next-title { font-family: var(--font); font-size: 18px; font-weight: 700; }
 .ui-klar .mini-steps span { width: 10px; height: 4px; border-radius: 2px; }
 
 /* ---------- Kalender & Agenda ---------- */
 .ui-klar .agenda-date { background: var(--accent-soft); border-radius: 8px; }
-.ui-klar .agenda-date .dd { font-family: var(--font); font-weight: 800; font-size: 19px; }
+.ui-klar .agenda-date .dd { font-family: var(--font); font-weight: 700; font-size: 19px; }
 .ui-klar .agenda-date .mm { color: var(--accent-text); font-weight: 700; text-transform: uppercase; }
 .ui-klar .agenda-day-head { font-family: var(--font); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
 .ui-klar .cal-num { font-family: var(--font); font-weight: 700; }

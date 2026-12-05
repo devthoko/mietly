@@ -1,0 +1,20 @@
+<div class="card" id="summary-card"{% if oob %} hx-swap-oob="true"{% endif %}>
+      <div class="card-head"><h2>Übersicht</h2></div>
+      <div class="card-body summary-list">
+        <div class="summary-row"><span class="k">Auftragssumme</span><span class="v summary-total">{{ order.total|euro }}</span></div>
+        {% if invoiced_total %}
+        <div class="summary-row"><span class="k">In Rechnung gestellt</span><span class="v">{{ invoiced_total|euro }}</span></div>
+        <div class="summary-row"><span class="k">Bezahlt</span><span class="v">{{ paid_total|euro }}</span></div>
+        <div class="summary-row"><span class="k">Offen</span><span class="v {% if open_balance > 0 %}warning-text strong{% elif open_balance < 0 %}danger-text{% else %}success-text{% endif %}">{{ open_balance|euro }}</span></div>
+        {% endif %}
+        {% if deposit.required or deposit.received %}
+        <hr style="margin:4px 0">
+        <div class="summary-row"><span class="k">Kaution vereinbart</span><span class="v">{{ deposit.agreed|euro }}</span></div>
+        <div class="summary-row"><span class="k">Kaution verwahrt</span><span class="v">{{ deposit.held|euro }}</span></div>
+        {% endif %}
+        <hr style="margin:4px 0">
+        <div class="summary-row"><span class="k">Übergabe</span><span class="v small">{{ order.handover_at|dt|default:"—" }}</span></div>
+        <div class="summary-row"><span class="k">Rückgabe</span><span class="v small">{{ order.return_at|dt|default:"—" }}</span></div>
+        <div class="summary-row"><span class="k">Art</span><span class="v small">{{ order.get_fulfillment_display }}</span></div>
+      </div>
+    </div>

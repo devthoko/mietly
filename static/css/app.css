@@ -1,20 +1,19 @@
 /* ==========================================================================
    mietly – Gestaltung
    Warm & ruhig: Leinen, Creme, Salbei und Rosé – wie in einem Dekoverleih.
-   Überschriften in EB Garamond, Text in Source Sans 3.
+   Eine Schrift für die ganze Oberfläche: Inter (klar, auch klein gut lesbar).
    ========================================================================== */
 
-@font-face { font-family: "Source Sans 3"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/SourceSans3-Regular.woff2") format("woff2"); }
-@font-face { font-family: "Source Sans 3"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/SourceSans3-It.woff2") format("woff2"); }
-@font-face { font-family: "Source Sans 3"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("../fonts/SourceSans3-Semibold.woff2") format("woff2"); }
-@font-face { font-family: "Source Sans 3"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/SourceSans3-Bold.woff2") format("woff2"); }
-@font-face { font-family: "EB Garamond"; font-weight: 400 500; font-style: normal; font-display: swap; src: url("../fonts/EBGaramond-Regular.woff2") format("woff2"); }
-@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/EBGaramond-Italic.woff2") format("woff2"); }
-@font-face { font-family: "EB Garamond"; font-weight: 600 700; font-style: normal; font-display: swap; src: url("../fonts/EBGaramond-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/Inter-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/Inter-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/Inter-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/Inter-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700 900; font-style: normal; font-display: swap; src: url("../fonts/Inter-Bold.woff2") format("woff2"); }
 
 :root {
-  --font: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --serif: "EB Garamond", Garamond, "Times New Roman", serif;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  /* früher Serifenschrift für Überschriften – jetzt bewusst dieselbe klare Schrift */
+  --serif: var(--font);
   --mono: var(--font);
 
   /* Leinen & Creme */
@@ -94,7 +93,8 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; font-family: var(--font); font-size: 14px; line-height: 1.5;
   color: var(--text); background: var(--bg);
-  font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased;
+  /* cv05: kleines l mit Fuß – l, I und 1 sind so in Artikelnummern unterscheidbar */
+  font-feature-settings: "cv05"; -webkit-font-smoothing: antialiased;
 }
 a { color: var(--accent-text); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -411,6 +411,16 @@ select.input { appearance: none; padding-right: 30px; background-image: url("dat
 .pos-edit { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
 .pos-total { text-align: right; }
 .pos-del { text-align: right; }
+/* Schmale Positionsliste (z. B. Laptop mit Schrittleiste daneben): Eingabefelder
+   in eine zweite Zeile, damit die Artikelbezeichnung nicht in Wortfetzen umbricht. */
+.pos-list { container-type: inline-size; }
+@container (max-width: 680px) {
+  .pos-row { grid-template-columns: minmax(0, 1fr) auto 40px; gap: 8px 10px; }
+  .pos-row .pos-edit { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; flex-wrap: wrap; }
+  .pos-head { display: none; }
+  .pos-foot { grid-template-columns: minmax(0, 1fr) auto; }
+  .pos-foot > span:empty { display: none; }
+}
 .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .item-picker { position: relative; }
 .picker-results { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 4px); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-lg); max-height: 380px; overflow-y: auto; }
@@ -563,28 +573,28 @@ dialog.modal::backdrop { background: rgba(17, 20, 19, .45); backdrop-filter: blu
 /* ==========================================================================
    Warmer Auftritt – Typografie und Formen (überschreibt die Grundstile oben)
    ========================================================================== */
-body { font-size: 15px; line-height: 1.55; font-feature-settings: normal; }
-h1, h2, .serif { font-family: var(--serif); font-weight: 500; letter-spacing: 0; font-variant-numeric: lining-nums; }
-h1 { font-size: 32px; line-height: 1.15; }
-h2 { font-size: 20px; }
-h3 { font-size: 15px; font-weight: 600; }
-.card-head h2 { font-size: 21px; gap: 10px; }
+body { font-size: 14.5px; line-height: 1.55; }
+h1, h2, .serif { font-family: var(--font); font-weight: 600; letter-spacing: -.015em; }
+h1 { font-size: 27px; line-height: 1.2; letter-spacing: -.022em; }
+h2 { font-size: 17px; }
+h3 { font-size: 14.5px; font-weight: 600; }
+.card-head h2 { font-size: 16.5px; gap: 10px; }
 .card-head h2 .icon { color: var(--rose); }
 .page-head { margin: 18px 0 26px; }
 .page-head .eyebrow { font-size: 13px; color: var(--text-3); letter-spacing: .02em; }
 
 /* Marke */
-.brand-mark { border-radius: 50%; background: var(--rose); color: #fff; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 19px; }
-.brand-name { font-family: var(--serif); font-weight: 500; font-size: 25px; letter-spacing: .01em; line-height: 1; }
-.brand-sub { font-size: 12.5px; margin-top: 3px; }
-.topbar-brand .brand-name { font-size: 22px; }
+.brand-mark { border-radius: 50%; background: var(--rose); color: #fff; font-family: var(--font); font-weight: 700; font-size: 16px; }
+.brand-name { font-family: var(--font); font-weight: 700; font-size: 19px; letter-spacing: -.025em; line-height: 1; }
+.brand-sub { font-size: 12px; margin-top: 4px; }
+.topbar-brand .brand-name { font-size: 18px; }
 
 /* Navigation */
 .sidebar { background: var(--surface-2); border-right-color: var(--border); }
 .nav a { border-radius: 12px; padding: 9px 12px; font-weight: 500; color: var(--text-2); }
 .nav a.active { background: var(--surface); color: var(--accent-text); box-shadow: var(--shadow-sm); }
 .nav a .icon { opacity: .8; }
-.nav-label { font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 400; color: var(--text-3); padding: 18px 12px 4px; }
+.nav-label { font-family: var(--font); font-style: normal; text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--text-3); padding: 18px 12px 4px; }
 .topbar { background: color-mix(in srgb, var(--bg) 88%, transparent); }
 .search-trigger { border-radius: 999px; background: var(--surface); padding: 0 16px; height: 40px; }
 
@@ -595,19 +605,19 @@ h3 { font-size: 15px; font-weight: 600; }
 .card-foot { background: var(--surface-2); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
 .card.accent { background: linear-gradient(135deg, var(--accent-soft), var(--surface) 75%); border-color: color-mix(in srgb, var(--accent) 25%, var(--border)); }
 .kpi { padding: 18px 20px; }
-.kpi-label { font-size: 14px; }
-.kpi-value { font-variant-numeric: lining-nums tabular-nums; font-family: var(--serif); font-weight: 500; font-size: 34px; letter-spacing: 0; line-height: 1.1; margin-top: 6px; }
+.kpi-label { font-size: 13.5px; font-weight: 500; }
+.kpi-value { font-variant-numeric: tabular-nums; font-family: var(--font); font-weight: 600; font-size: 28px; letter-spacing: -.025em; line-height: 1.15; margin-top: 6px; }
 .kpi-sub { font-size: 13px; }
 
 /* Bedienelemente */
 .btn { border-radius: 999px; height: 40px; padding: 0 18px; font-weight: 600; box-shadow: none; }
 .btn-sm { height: 32px; padding: 0 13px; }
-.btn-lg { height: 48px; padding: 0 24px; font-size: 16px; }
+.btn-lg { height: 48px; padding: 0 24px; font-size: 15px; }
 .btn-icon { padding: 0; }
 .btn-primary { box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 25%, transparent); }
-.input, select.input, textarea.input { border-radius: 12px; border-color: var(--border-strong); background: var(--surface); font-size: 15px; }
-.field label, .label { font-size: 13.5px; font-weight: 600; color: var(--text-2); }
-.badge { height: 24px; padding: 0 10px; font-size: 12.5px; font-weight: 600; }
+.input, select.input, textarea.input { border-radius: 12px; border-color: var(--border-strong); background: var(--surface); font-size: 14.5px; }
+.field label, .label { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.badge { height: 24px; padding: 0 10px; font-size: 12px; font-weight: 600; }
 .badge::before { display: none; }
 .tabs { border-radius: 999px; padding: 4px; }
 .tabs a { border-radius: 999px; padding: 6px 14px; }
@@ -616,10 +626,10 @@ h3 { font-size: 15px; font-weight: 600; }
 .lock-note { border-radius: 14px; background: var(--rose-soft); color: var(--text); }
 .lock-note .icon { color: var(--rose); }
 .toast { border-radius: 14px; }
-.avatar { background: var(--rose-soft); color: var(--rose); font-family: var(--serif); font-size: 15px; font-weight: 500; }
+.avatar { background: var(--rose-soft); color: var(--rose); font-family: var(--font); font-size: 13px; font-weight: 600; }
 .avatar.accent { background: var(--accent-soft); color: var(--accent-text); }
 .empty .empty-icon { background: var(--rose-soft); color: var(--rose); border-radius: 50%; }
-.empty h3 { font-family: var(--serif); font-weight: 500; font-size: 21px; }
+.empty h3 { font-family: var(--font); font-weight: 600; font-size: 16px; }
 .doc-icon { border-radius: 12px; }
 
 /* Tabellen & Listen */
@@ -628,38 +638,38 @@ h3 { font-size: 15px; font-weight: 600; }
 .table .cell-title { font-weight: 600; }
 .pos-head { background: transparent; font-size: 13px; }
 .pos-foot { background: var(--surface-2); }
-.pos-foot > span:first-child, .table tfoot td:first-child { font-variant-numeric: lining-nums; font-family: var(--serif); font-size: 18px; font-weight: 500; }
+.pos-foot > span:first-child, .table tfoot td:first-child { font-family: var(--font); font-size: 15px; font-weight: 600; }
 
 /* Auftragsakte */
 .stepper { padding: 10px; }
-.step-dot { font-variant-numeric: lining-nums; font-family: var(--serif); font-size: 15px; font-weight: 500; border-width: 1px; width: 28px; height: 28px; }
+.step-dot { font-variant-numeric: tabular-nums; font-family: var(--font); font-size: 13px; font-weight: 600; border-width: 1px; width: 28px; height: 28px; }
 .stepper li.done .step-dot { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
 .stepper li.current .step-dot { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); box-shadow: none; }
 .stepper li.selected a { background: var(--surface-2); }
-.step-title { font-size: 14.5px; }
-.step-sum { font-size: 12.5px; }
+.step-title { font-size: 14px; font-weight: 600; }
+.step-sum { font-size: 12px; }
 .stepper li.current .step-title { color: var(--text); }
 .next-card .next-icon { border-radius: 50%; background: var(--rose); }
-.next-card .next-label { text-transform: none; letter-spacing: 0; font-family: var(--serif); font-style: italic; font-size: 16px; font-weight: 400; color: var(--rose); }
-.next-card .next-title { font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1.2; }
+.next-card .next-label { text-transform: none; letter-spacing: 0; font-family: var(--font); font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--rose); }
+.next-card .next-title { font-family: var(--font); font-size: 18px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
 .mini-steps span { width: 12px; height: 4px; }
-.summary-total { font-variant-numeric: lining-nums; font-family: var(--serif); font-size: 26px; font-weight: 500; }
+.summary-total { font-variant-numeric: tabular-nums; font-family: var(--font); font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
 
 /* Kalender & Agenda */
 .agenda-date { background: var(--rose-soft); border-radius: 14px; }
-.agenda-date .dd { font-variant-numeric: lining-nums; font-family: var(--serif); font-size: 22px; font-weight: 500; }
-.agenda-date .mm { color: var(--rose); }
-.agenda-day-head { text-transform: none; letter-spacing: 0; font-family: var(--serif); font-size: 16px; font-weight: 500; color: var(--text-2); }
-.cal-num { font-variant-numeric: lining-nums; font-family: var(--serif); font-size: 15px; }
+.agenda-date .dd { font-variant-numeric: tabular-nums; font-family: var(--font); font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+.agenda-date .mm { color: var(--rose); font-weight: 500; }
+.agenda-day-head { text-transform: none; letter-spacing: 0; font-family: var(--font); font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+.cal-num { font-variant-numeric: tabular-nums; font-family: var(--font); font-size: 13.5px; font-weight: 500; }
 .cal-day.today .cal-num { background: var(--rose); }
 .cal-ev { border-radius: 8px; }
 
 /* Anmeldung */
 .auth-side { background: linear-gradient(160deg, #7d9477 0%, #5f7a5b 45%, #4a5f47 100%); color: #fbf8f2; }
 .auth-side::after { border-color: rgba(255,255,255,.18); }
-.auth-side h2 { font-family: var(--serif); font-size: 40px; font-weight: 400; line-height: 1.15; }
+.auth-side h2 { font-family: var(--font); font-size: 32px; font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
 .auth-side .brand-mark { background: #fbf8f2 !important; color: var(--rose) !important; }
-.auth-card h1 { font-size: 34px; }
+.auth-card h1 { font-size: 28px; }
 
 /* ==========================================================================
    Mobil & Touch (Tablet und Smartphone)
@@ -926,3 +936,11 @@ main:focus { outline: none; }
   .settings-nav { position: static; flex-direction: row; flex-wrap: wrap; overflow: visible; gap: 4px; margin: 0; padding: 0 0 4px; }
   .settings-nav a { white-space: nowrap; flex: none; }
 }
+
+/* ==========================================================================
+   Unterschrift (Tablet an Kundin oder Kunden übergeben): nur Dokument und
+   Unterschriftsfeld – keine Navigation, Suche oder Abmelden-Knopf.
+   ========================================================================== */
+body.focus-mode .app { grid-template-columns: minmax(0, 1fr); }
+body.focus-mode .sidebar, body.focus-mode .topbar, body.focus-mode .bottom-nav { display: none; }
+body.focus-mode .content { margin: 0 auto; padding-top: 24px; }

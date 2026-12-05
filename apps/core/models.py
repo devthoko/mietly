@@ -20,7 +20,7 @@ class User(AbstractUser):
     role = models.CharField("Rolle", max_length=10, choices=Role.choices, default=Role.STAFF)
     ui_theme = models.CharField(
         "Gestaltung", max_length=10, default="warm",
-        choices=[("warm", "Warm – Leinen, Salbei, Serifenschrift"), ("klar", "Klar – hell, sachlich, Petrol")],
+        choices=[("warm", "Warm – Leinen, Salbei, Rosé"), ("klar", "Klar – hell, sachlich, Petrol")],
     )
 
     class Meta:

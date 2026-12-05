@@ -9,7 +9,7 @@
       {% if order.customer %}<a href="{{ order.customer.get_absolute_url }}" class="row" style="gap:5px;color:inherit">{% icon 'user' 14 %} {{ order.customer }}</a>{% endif %}
       {% if order.event_date %}<span class="row" style="gap:5px">{% icon 'calendar' 14 %} {{ order.event_date|dlong }}</span>{% endif %}
       {% if order.event_location %}<span class="row" style="gap:5px">{% icon 'map-pin' 14 %} {{ order.event_location }}</span>{% endif %}
-      {% include "orders/_status.html" %}
+      <span id="order-status">{% include "orders/_status.html" %}</span>
     </div>
   </div>
   <div class="page-actions compact">
@@ -42,12 +42,7 @@
   {% include "orders/_stepper.html" %}
 
   <div class="stack" style="min-width:0">
-    <div class="quick-facts">
-      <div><span>Summe</span><strong>{{ order.total|euro }}</strong></div>
-      {% if invoiced_total %}<div><span>Offen</span><strong class="{% if open_balance > 0 %}warning-text{% elif open_balance < 0 %}danger-text{% else %}success-text{% endif %}">{{ open_balance|euro }}</strong></div>{% endif %}
-      {% if deposit.required or deposit.received %}<div><span>Kaution verwahrt</span><strong>{{ deposit.held|euro }} <small class="subtle">von {{ deposit.agreed|euro }}</small></strong></div>{% endif %}
-      {% if order.handover_at %}<div><span>Übergabe</span><strong>{{ order.handover_at|dt }}</strong></div>{% endif %}
-    </div>
+    {% include "orders/_quick_facts.html" %}
     {% include "orders/_next.html" %}
 
     {% if step.locked and not step.done %}
@@ -59,26 +54,7 @@
   </div>
 
   <aside class="stack order-aside">
-    <div class="card">
-      <div class="card-head"><h2>Übersicht</h2></div>
-      <div class="card-body summary-list">
-        <div class="summary-row"><span class="k">Auftragssumme</span><span class="v summary-total">{{ order.total|euro }}</span></div>
-        {% if invoiced_total %}
-        <div class="summary-row"><span class="k">In Rechnung gestellt</span><span class="v">{{ invoiced_total|euro }}</span></div>
-        <div class="summary-row"><span class="k">Bezahlt</span><span class="v">{{ paid_total|euro }}</span></div>
-        <div class="summary-row"><span class="k">Offen</span><span class="v {% if open_balance > 0 %}warning-text strong{% elif open_balance < 0 %}danger-text{% else %}success-text{% endif %}">{{ open_balance|euro }}</span></div>
-        {% endif %}
-        {% if deposit.required or deposit.received %}
-        <hr style="margin:4px 0">
-        <div class="summary-row"><span class="k">Kaution vereinbart</span><span class="v">{{ deposit.agreed|euro }}</span></div>
-        <div class="summary-row"><span class="k">Kaution verwahrt</span><span class="v">{{ deposit.held|euro }}</span></div>
-        {% endif %}
-        <hr style="margin:4px 0">
-        <div class="summary-row"><span class="k">Übergabe</span><span class="v small">{{ order.handover_at|dt|default:"—" }}</span></div>
-        <div class="summary-row"><span class="k">Rückgabe</span><span class="v small">{{ order.return_at|dt|default:"—" }}</span></div>
-        <div class="summary-row"><span class="k">Art</span><span class="v small">{{ order.get_fulfillment_display }}</span></div>
-      </div>
-    </div>
+    {% include "orders/_summary_card.html" %}
 
     <div class="card">
       <div class="card-head"><h2>Dokumente</h2><span class="sub">{{ documents|length }}</span></div>

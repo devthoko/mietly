@@ -2,7 +2,8 @@
 """Erzeugt statische Assets aus den Quellen (nur bei der Entwicklung nötig).
 
 * static/icons.svg   – SVG-Sprite mit genau den verwendeten Lucide-Icons (ISC-Lizenz)
-* static/fonts/*.woff2 – Source Sans 3 und EB Garamond (SIL Open Font License), auf Latin-Zeichen reduziert
+* static/fonts/*.woff2 – Inter (SIL Open Font License), auf Latin-Zeichen reduziert
+  (Quelle: Ubuntu-Paket fonts-inter; Aufruf mit --fonts)
 
 Aufruf:  .venv/bin/python tools/build_assets.py
 """
@@ -50,16 +51,15 @@ def build_icons():
     return True
 
 
+# Oberfläche: Inter (SIL OFL) – für Bildschirme gezeichnet, auch klein gut lesbar,
+# mit Tabellenziffern für Beträge. Die PDFs nutzen weiterhin die Systemschriften.
+INTER = "/usr/share/fonts/opentype/inter"
 FONTS = {
-    # Fließtext: Source Sans 3 (SIL OFL) – freundlich und gut lesbar
-    "SourceSans3-Regular.woff2": "/usr/share/fonts/opentype/sourcesans3/SourceSans3-Regular.otf",
-    "SourceSans3-It.woff2": "/usr/share/fonts/opentype/sourcesans3/SourceSans3-It.otf",
-    "SourceSans3-Semibold.woff2": "/usr/share/fonts/opentype/sourcesans3/SourceSans3-Semibold.otf",
-    "SourceSans3-Bold.woff2": "/usr/share/fonts/opentype/sourcesans3/SourceSans3-Bold.otf",
-    # Überschriften: EB Garamond (SIL OFL) – elegant, passend zu Hochzeit & Dekoration
-    "EBGaramond-Regular.woff2": "/usr/share/fonts/opentype/ebgaramond/EBGaramond12-Regular.otf",
-    "EBGaramond-Italic.woff2": "/usr/share/fonts/opentype/ebgaramond/EBGaramond12-Italic.otf",
-    "EBGaramond-Bold.woff2": "/usr/share/fonts/opentype/ebgaramond/EBGaramond12-Bold.otf",
+    "Inter-Regular.woff2": f"{INTER}/Inter-Regular.otf",
+    "Inter-Italic.woff2": f"{INTER}/Inter-Italic.otf",
+    "Inter-Medium.woff2": f"{INTER}/Inter-Medium.otf",
+    "Inter-SemiBold.woff2": f"{INTER}/Inter-SemiBold.otf",
+    "Inter-Bold.woff2": f"{INTER}/Inter-Bold.otf",
 }
 
 
@@ -68,9 +68,12 @@ def build_fonts():
 
     target = ROOT / "static" / "fonts"
     target.mkdir(exist_ok=True)
-    for old in target.glob("Inter-*.woff2"):
-        old.unlink()
-    unicodes = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215"
+    for old in target.glob("*.woff2"):
+        if old.name not in FONTS:
+            old.unlink()
+    # Latein inkl. Umlaute/ß, typografische Zeichen, €, Pfeile, ×, −, ✓
+    unicodes = ("U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2070-209F,"
+                "U+20AC,U+2122,U+2190-21FF,U+2212,U+2215,U+2713,U+2715")
     for name, src in FONTS.items():
         dst = target / name
         subset.main([src, f"--unicodes={unicodes}", "--flavor=woff2", "--layout-features=*", f"--output-file={dst}"])

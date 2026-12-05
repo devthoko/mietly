@@ -15,7 +15,7 @@
         {% for radio in form.ui_theme %}
         <label class="choice-card">{{ radio.tag }}
           <span class="theme-swatch theme-swatch-{{ radio.data.value }}" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span><span class="strong">{% if radio.data.value == "warm" %}Warm{% else %}Klar{% endif %}</span><span class="small subtle" style="display:block">{% if radio.data.value == "warm" %}Leinen, Salbei und Serifenschrift{% else %}Hell und sachlich, Petrol als Akzent, schmale Navigation{% endif %}</span></span>
+          <span><span class="strong">{% if radio.data.value == "warm" %}Warm{% else %}Klar{% endif %}</span><span class="small subtle" style="display:block">{% if radio.data.value == "warm" %}Leinen, Salbei und Rosé, weiche Formen{% else %}Hell und sachlich, Petrol als Akzent, schmale Navigation{% endif %}</span></span>
         </label>
         {% endfor %}
       </div>

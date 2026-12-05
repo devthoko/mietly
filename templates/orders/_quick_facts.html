@@ -1,0 +1,6 @@
+<div class="quick-facts" id="quick-facts"{% if oob %} hx-swap-oob="true"{% endif %}>
+      <div><span>Summe</span><strong>{{ order.total|euro }}</strong></div>
+      {% if invoiced_total %}<div><span>Offen</span><strong class="{% if open_balance > 0 %}warning-text{% elif open_balance < 0 %}danger-text{% else %}success-text{% endif %}">{{ open_balance|euro }}</strong></div>{% endif %}
+      {% if deposit.required or deposit.received %}<div><span>Kaution verwahrt</span><strong>{{ deposit.held|euro }} <small class="subtle">von {{ deposit.agreed|euro }}</small></strong></div>{% endif %}
+      {% if order.handover_at %}<div><span>Übergabe</span><strong>{{ order.handover_at|dt }}</strong></div>{% endif %}
+    </div>
